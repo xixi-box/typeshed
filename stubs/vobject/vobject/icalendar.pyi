@@ -1,6 +1,8 @@
 import datetime
+import re
 from _typeshed import FloatInt, Incomplete
 from collections.abc import Iterable
+from contextlib import AbstractContextManager
 from datetime import timedelta, tzinfo
 from typing import Final, Literal, overload
 
@@ -14,6 +16,12 @@ WEEKDAYS: Final[tuple[str, ...]]
 FREQUENCIES: Final[tuple[str, ...]]
 ZERO_DELTA: Final[timedelta]
 twoHours: Final[timedelta]
+VTIMEZONE_START_YEAR: Final[int]
+VTIMEZONE_END_YEAR: Final[int]
+VTIMEZONE_MIN_START_YEAR: Final[int]
+VTIMEZONE_MAX_END_YEAR: Final[int]
+UTC_UNTIL_RE: Final[re.Pattern[str]]
+OFFSET_RE: Final[re.Pattern[str]]
 
 @overload
 def toUnicode(s: None) -> None: ...
@@ -111,6 +119,8 @@ class VCalendar2_0(VCalendarComponentBehavior):
     description: str
     versionString: str
     sortFirst: Incomplete
+    @staticmethod
+    def transformContext(obj: Component) -> AbstractContextManager[None]: ...
     @classmethod
     def generateImplicitParameters(cls, obj) -> None: ...
     @classmethod
@@ -211,6 +221,9 @@ utcDateTimeList: list[str]
 dateTimeOrDateList: list[str]
 textList: list[str]
 
+def datetimeYears(value) -> list[int]: ...
+def vtimezoneYears(years: Iterable[int]) -> tuple[int, int]: ...
+def localUntil(rule: str, offsetfrom: str) -> str: ...
 def numToDigits(num: FloatInt | None, places: int) -> str: ...
 def timedeltaToString(delta: datetime.timedelta) -> str: ...
 def timeToString(dateOrDateTime: datetime.date | datetime.datetime) -> str: ...
