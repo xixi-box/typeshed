@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import datetime
-
 from typing_extensions import assert_type
 
 from vobject.base import Component, ContentLine, isTextValue
